@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Prediction Result</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f9f9f9;
+            color: #333;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 0 auto 15px;
+        }
+        .logo.low { background: linear-gradient(135deg, #6ab04c, #badc58); }
+        .logo.normal { background: linear-gradient(135deg, #f9ca24, #f6e58d); color: #34547a; }
+        .logo.high { background: linear-gradient(135deg, #eb4d4b, #ff6b6b); }
+        h1 { font-size: 2rem; text-align: center; color: #34547a; margin-bottom: 1rem; }
+        p { font-size: 1.1rem; line-height: 1.5; }
+        ul { margin-top: 0.5rem; text-align: left; }
+        .button-container { margin-top: 25px; text-align: center; }
+        .next-btn {
+            background: linear-gradient(90deg, #ff99b2, #87c7ea 100%);
+            color: #fff; border: none; padding: 0.85rem 2.1rem;
+            font-size: 1.07rem; border-radius: 30px; cursor: pointer;
+            font-weight: 600; box-shadow: 0 4px 14px rgba(55, 118, 147, 0.07);
+            transition: background 0.25s, box-shadow 0.25s; margin: 0 10px;
+        }
+        .next-btn:hover {
+            background: linear-gradient(90deg, #87c7ea, #ff99b2 100%);
+            box-shadow: 0 4px 24px rgba(55, 118, 147, 0.18);
+        }
+        .metrics {
+            text-align: left;
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .charts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        .chart-box {
+            background: white;
+            padding: 8px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            width: 240px;
+            text-align: center;
+        }
+        .chart-box img {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="logo {{ risk|lower }}">MH</div>
+    <h1>Prediction Result</h1>
+
+    <p><b>Risk Level:</b> {{ risk }}</p>
+
+    {% if causes %}
+    <p><b>Causes of High Risk:</b></p>
+    <ul>
+        {% for cause in causes %}
+        <li>{{ cause }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    <p><b>Precautions:</b></p>
+    <ul>
+        {% for line in precautions %}
+        <li>{{ line }}</li>
+        {% endfor %}
+    </ul>
+
+    <div class="metrics">
+        <h3>Model Performance Metrics</h3>
+        <p>✅ <b>F1 Score:</b> {{ f1 }}</p>
+        <p>🔁 <b>Recall (Sensitivity):</b> {{ recall }}</p>
+        <p>📈 <b>R² Score:</b> {{ r2 }}</p>
+        <p>📊 <b>Mean of Predictions:</b> {{ mean_val }}</p>
+        <p>📉 <b>Std. Deviation:</b> {{ std_dev }}</p>
+        <p>🎯 <b>Model cross-validated accuracy:</b> {{ accuracy*100 }}%</p>
+    </div>
+
+    <h3 style="margin-top:20px; text-align:center;">Visualizations</h3>
+    <div class="charts">
+        <div class="chart-box">
+            <h4 style="margin:6px 0;">Confusion Matrix</h4>
+            <img src="{{ confusion_matrix_image }}" alt="Confusion Matrix">
+        </div>
+
+        <div class="chart-box">
+            <h4 style="margin:6px 0;">ROC Curve</h4>
+            <img src="{{ roc_curve_image }}" alt="ROC Curve">
+        </div>
+
+        <div class="chart-box">
+            <h4 style="margin:6px 0;">Histogram</h4>
+            <img src="{{ histogram_image }}" alt="Histogram">
+        </div>
+
+        <div class="chart-box">
+            <h4 style="margin:6px 0;">Feature Heatmap</h4>
+            <img src="{{ feature_heatmap_image }}" alt="Feature Heatmap">
+        </div>
+    </div>
+
+    <div class="button-container">
+        <button class="next-btn" onclick="window.location.href='/input';">Go Back</button>
+        <button class="next-btn" onclick="window.location.href='/';">Home</button>
+
+        <form action="/download_pdf" method="post" style="display:inline;">
+            <input type="hidden" name="month" value="{{ month }}" />
+            <input type="hidden" name="weight" value="{{ weight }}" />
+            <input type="hidden" name="bp" value="{{ bp }}" />
+            <input type="hidden" name="sugar" value="{{ sugar }}" />
+            <input type="hidden" name="hemoglobin" value="{{ hemoglobin }}" />
+            <input type="hidden" name="age" value="{{ age }}" />
+            <button class="next-btn" type="submit">Download PDF</button>
+        </form>
+    </div>
+</body>
+</html>
+
+

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Enter Pregnancy Details</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(to right, #e4edfa, #fecfdc);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            background: #fff;
+            box-shadow: 0 8px 24px rgba(55, 118, 147, 0.12);
+            border-radius: 12px;
+            padding: 2.5rem 2rem;
+            max-width: 75vw;
+            width: 90%;
+        }
+        .logo {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 1.2rem auto;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #87c7ea 38%, #ff99b2 61%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.6rem;
+            color: #fff;
+            font-weight: bold;
+        }
+        h1 {
+            font-size: 2rem;
+            color: #34547a;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        label {
+            display: block;
+            text-align: left;
+            margin-top: 15px;
+            font-weight: 600;
+            color: #34547a;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        .next-btn {
+            margin-top: 25px;
+            width: 100%;
+            background: linear-gradient(90deg,#ff99b2,#87c7ea 100%);
+            color: #fff;
+            border: none;
+            padding: 0.85rem;
+            font-size: 1.07rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 4px 14px rgba(55, 118, 147, 0.07);
+            transition: background 0.25s, box-shadow 0.25s;
+        }
+        .next-btn:hover {
+            background: linear-gradient(90deg,#87c7ea,#ff99b2 100%);
+            box-shadow: 0 4px 24px rgba(55, 118, 147, 0.18);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">MH</div>
+        <h1>Enter Pregnancy Details</h1>
+        <form action="/predict" method="post">
+            <label>Month of Pregnancy:</label>
+            <input type="number" name="month" min="2" max="9" required>
+
+            <label>Weight (kg):</label>
+            <input type="number" name="weight" min="40" max="120" required>
+
+            <label>Blood Pressure (BP):</label>
+            <input type="number" name="bp" min="80" max="180" required>
+
+            <label>Sugar Level (mg/dL):</label>
+            <input type="number" name="sugar" min="70" max="200" required>
+
+            <label>Hemoglobin:</label>
+            <input type="number" name="hemoglobin" step="0.1" min="5" max="15" required>
+
+            <label>Age:</label>
+            <input type="number" name="age" min="18" max="50" required>
+
+            <button type="submit" class="next-btn">Predict Risk</button>
+        </form>
+    </div>
+</body>
+</html>
